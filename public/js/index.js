@@ -180,7 +180,7 @@ class bankaccount {
     }
 
     else {
-        break;
+        return password_check
     }
 }
     }
@@ -198,24 +198,134 @@ class bankaccount {
 
 let database = []
 
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
+console.log("=================================");
 
 while (true) {
-    let option = Number(prompt("choose an option : 1 sign in / 2 log in / 3 deposit / 4 withdraw / 5 loan / 6 invest / 7 history / 8 exit"))
+    let option = Number(prompt("choose an option : 1 sign in / 2 log in / 3 exit"))
     console.log("==================== welcome to the bank =============================");
 
-    if (option == 8 || option == null) {
+    if (option == 3 || option == null) {
         console.log("thalla");
         break
     }else if(option == 1){
-       let thename = prompt("enter your full name")
-       let password = prompt("enter your password")
-       let balance = prompt("enter the balance")
-       let age = prompt("enter your age")
-       let email = prompt("enter your email")
-        account = new bankaccount(thename , password , balance , age , email)
-        database.push(account)
-    }else if (option == 2){
+        
+       let currentacc = new bankaccount("", "", 0, 0, "");
 
+        let thename = prompt("Enter your full name");
+        thename = currentacc.checkname(thename);
+
+        let email = prompt("Enter your email");
+        email = currentacc.checkemail(email, database);
+
+        let age = prompt("Enter your age");
+        age = currentacc.checkage(age);
+
+        let password = prompt("Enter your password");
+        password = currentacc.checkpassword(password);
+
+        let confirmed = prompt("Confirm your password");
+
+        while (confirmed !== password) {
+            console.log("Password doesn't match");
+            confirmed = prompt("Enter your password again");
+        }
+
+        let balance = Number(prompt("Enter your initial balance"));
+
+        let account = new bankaccount(thename,password,balance,age,email);
+
+        database.push(account);
+
+        console.log("account created");
+    }else if (option == 2) {
+
+        let email = prompt("Enter your email");
+
+        let account = database.find(user => user.email === email.toLowerCase());
+
+        if (account == undefined) {
+            console.log("email dont exist");
+        }
+
+        else {
+
+            let password = prompt("enter your password");
+
+            if (password === account.password) {
+
+                console.log("Welcome " + account.owner);
+                console.log("Your balance is: " + account.balance + " DH");
+
+                let service = 0;
+
+                while (service != 1) {
+
+                    service = Number(prompt(
+                        "Choose a service:\n" +"1 Logout\n" +"2 Withdraw money\n" +"3 Deposit money\n" +"4 loan\n" +"5 Invest\n" +"6 History"));
+
+                    if (service == 1) {
+
+                        console.log("loging out");
+
+                    }
+
+                    else if (service == 2) {
+
+                        let amount = Number(prompt("enter the amount you wanna withdraw"));
+                        account.withdraw(amount);
+
+                    }
+
+                    else if (service == 3) {
+
+                        let amount = Number(prompt("enter the amount you wanna deposit"));
+                        account.deposit(amount);
+
+                    }
+
+                    else if (service == 4) {
+
+                        
+
+                    }
+
+                    else if (service == 5) {
+
+                        
+
+                    }
+
+                    else if (service == 6) {
+
+                        account.history();
+
+                    }
+
+                    else {
+
+                        console.log("invalid option");
+
+                    }
+
+                    console.log("your balance is: " + account.balance );
+                }
+
+            }
+
+            else {
+
+                console.log("incorrect password");
+
+            }
+        }
     }
     
 }
